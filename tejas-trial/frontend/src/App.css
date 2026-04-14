@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* ===== CORE SMOOTHING ===== */
+html {
+  /* Let the mobile OS handle the scroll physics natively */
+  scroll-behavior: auto !important;
+  height: -webkit-fill-available;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #050505;
+  color: #e2e8f0;
+  
+  /* Fixes 'wobble' and ensures vertical scroll takes priority */
+  overflow-x: hidden;
+  width: 100%;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  
+  /* Prevents the 'rubber-band' effect from jittering the layout */
+  overscroll-behavior-y: contain;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== GPU ACCELERATION (The Smoothness Engine) ===== */
+.animate-entry, .gpu-layer {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  perspective: 1000px;
+  /* translate3d forces the phone's Graphics chip to handle these elements */
+  transform: translate3d(0, 0, 0); 
+}
+
+/* UP-SCROLL LATENCY FIX: 
+   This ensures the browser doesn't struggle when you scroll back up. 
+*/
+main {
+  content-visibility: auto;
+  contain-intrinsic-size: 1000px; /* Placeholder size for layout stability */
+}
+
+/* Remove tap highlight on mobile for a cleaner feel */
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+/* Re-styled Slim Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b; /* slate-800 */
+  border-radius: 10px;
+}
