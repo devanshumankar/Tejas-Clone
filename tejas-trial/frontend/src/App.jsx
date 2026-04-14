@@ -3,7 +3,6 @@ import { createBrowserRouter, RouterProvider, useNavigate, useLocation, Outlet }
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "./firebase";
 
-// ===== EAGER IMPORTS (Critical) =====
 import Layout from "./components/Layout";
 import Login from "./components/Login and SignUp/Login";
 import Signup from "./components/Login and SignUp/Signup";
@@ -39,7 +38,6 @@ const ContactUs = lazy(() => import("./components/FooterComponents/ContactUs"));
 const BecomeMentor = lazy(() => import("./components/FooterComponents/BecomeMentor"));
 const HireFromUs = lazy(() => import("./components/FooterComponents/HireFromUs"));
 
-// ===== LIGHTWEIGHT FALLBACK LOADER =====
 const PageLoader = () => (
     <div className="min-h-screen flex items-center justify-center bg-black">
         <div className="w-8 h-8 border-4 border-blue-500 border-t-transparent 
@@ -47,7 +45,6 @@ const PageLoader = () => (
     </div>
 );
 
-// ===== MOBILE SMOOTH SCROLL COMPONENT =====
 const ScrollToTop = () => {
     const { pathname } = useLocation();
 
@@ -59,7 +56,7 @@ const ScrollToTop = () => {
                 behavior: "smooth",
             });
         } catch (error) {
-            // Fallback for older browsers
+ 
             window.scrollTo(0, 0);
         }
     }, [pathname]);
@@ -67,7 +64,6 @@ const ScrollToTop = () => {
     return null;
 };
 
-// ===== LAYOUT WRAPPER =====
 const AppLayout = () => (
     <>
         <ScrollToTop />
@@ -77,7 +73,6 @@ const AppLayout = () => (
     </>
 );
 
-// ===== OPTIMIZED ROOT AUTH HANDLER =====
 function RootAuthHandler() {
     const navigate = useNavigate();
     const [loading, setLoading] = React.useState(true);
@@ -99,7 +94,6 @@ function RootAuthHandler() {
                     navigate("/login", { replace: true });
                 }
             } else {
-                // Not logged in → show landing page
                 setUser(null);
             }
 
@@ -121,7 +115,6 @@ function RootAuthHandler() {
     return <Card />;
 }
 
-// ===== APP =====
 function App() {
     const router = createBrowserRouter([
         {
